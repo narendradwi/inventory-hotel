@@ -1,0 +1,468 @@
+/* ================= GLOBAL ================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e8dfdf;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 230px;
+    height: 100%;
+    background:#2d2a72;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    transition:0.3s;
+    z-index:1000;
+}
+.menu {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.logout {
+    padding: 10px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.logout a:hover {
+    background: #8b0000;
+}
+
+/* LOGO */
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo img {
+    width: 130px;
+}
+
+/* MENU */
+.menu {
+    width: 100%;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 20px;
+    margin: 5px 10px;
+
+    color: white;
+    text-decoration: none;
+
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #4441a3;
+    transform: translateX(5px);
+}
+
+.sidebar a.active {
+    background: #8b0000;
+}
+
+/* ================= MAIN ================= */
+.main{
+    margin-left:230px;
+    width:calc(100% - 230px);
+    transition:0.3s;
+}
+
+/* ================= HEADER ================= */
+.header {
+    background: #2d2a72;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header h3 {
+    margin: 0;
+}
+
+/* ================= CONTENT ================= */
+.content {
+    padding: 20px;
+}
+
+/* ================= DASHBOARD ================= */
+.cards {
+    background: #f3eded;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.card-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* LABEL */
+.label {
+    background: #eee;
+    padding: 5px 10px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+/* CHART */
+.chart {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* ================= DATA BARANG ================= */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* SEARCH */
+.search {
+    margin-bottom: 15px;
+}
+
+.search input {
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    width: 250px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+th {
+    background: black;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+}
+
+tr:hover {
+    background: #f5f5f5;
+}
+
+/* GAMBAR */
+.img-barang {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    background: #ffc107;
+    padding: 10px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    color: black;
+}
+
+/* ACTION BUTTON */
+.edit {
+    background: #1e3a8a;
+    color: white;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.hapus {
+    background: #ccc;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* ================= TOGGLE SIDEBAR ================= */
+
+.sidebar.active{
+    width:70px;
+}
+
+.sidebar.active .logo img{
+    width:45px;
+}
+
+.sidebar.active a{
+    justify-content:center;
+    padding:12px;
+}
+
+.sidebar.active a span{
+    display:none;
+}
+
+.main.active{
+    margin-left:70px;
+    width:calc(100% - 70px);
+}
+
+/* TOGGLE BUTTON */
+#toggleBtn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===== FORM (EDIT / TAMBAH) ===== */
+/* FORM CARD */
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+.form-card label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.form-card input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+}
+
+/* BUTTON */
+.btn-save {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: #2d2a72;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn-save:hover {
+    background: #4441a3;
+}
+
+/* ===== DASHBOARD ===== */
+
+.content {
+    padding: 20px;
+}
+
+.cards {
+    background: #f3eded;
+    padding: 20px;
+    border-radius: 30px;
+}
+
+.card-row {
+    display: flex;
+    gap: 15px;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.label {
+    background: #ffffff;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.chart {
+    background: #eee;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+
+/* =========================
+   LAPORAN STYLE
+========================= */
+
+/* BOX UTAMA */
+.report-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* FILTER */
+.filter-box {
+    display: flex;
+    gap: 10px;
+    align-items: end;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.filter-box input {
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* TOTAL CARD */
+.total-card {
+    background: #2d2a72;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.total-card h2 {
+    margin: 5px 0;
+    font-size: 28px;
+}
+
+/* TABLE KHUSUS LAPORAN */
+.report-box table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.report-box th {
+    background: #2d2a72;
+    color: white;
+    padding: 10px;
+}
+
+.report-box td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .filter-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* =========================
+   BUTTON PRINT
+========================= */
+.btn-print {
+    background: green;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   HEADER PRINT
+========================= */
+.print-header {
+    text-align: center;
+    margin-bottom: 20px;
+    display: none;
+}
+
+/* =========================
+   MODE PRINT
+========================= */
+@media print {
+
+    /* tampilkan header print */
+    .print-header {
+        display: block;
+    }
+
+    /* sembunyikan yang tidak perlu */
+    .sidebar,
+    .header,
+    .filter-box,
+    .btn-print,
+    canvas {
+        display: none;
+    }
+
+    /* full layar */
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    body {
+        background: white;
+    }
+
+    .report-box {
+        box-shadow: none;
+    }
+}

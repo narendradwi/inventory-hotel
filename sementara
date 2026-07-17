@@ -1,0 +1,74 @@
+<?php
+include "koneksi.php";
+
+if(isset($_POST['simpan'])){
+    $nama   = $_POST['nama'];
+    $kode   = $_POST['kode'];
+    $jumlah = $_POST['jumlah'];
+
+    // upload gambar
+    $gambar = "upload/default.png";
+
+    // simpan ke database
+    $db->prepare("INSERT INTO barang (nama, kode, jumlah, gambar) VALUES (?,?,?,?)")
+   ->execute([$nama, $kode, $jumlah, $gambar]);
+   
+    header("Location: data_barang.php");
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tambah Barang</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #e8dfdf;
+    padding: 30px;
+}
+
+.form-box {
+    width: 400px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #2d2a72;
+    color: white;
+    border: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>Tambah Barang</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input name="nama" placeholder="Nama Barang" required>
+        <input name="kode" placeholder="Kode Barang" required>
+        <input name="jumlah" type="number" placeholder="Jumlah" required>
+
+        <input type="file" name="gambar" required>
+
+        <button name="simpan">Simpan</button>
+    </form>
+</div>
+
+</body>
+</html>
